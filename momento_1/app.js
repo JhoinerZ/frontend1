@@ -1,7 +1,37 @@
+// PR = PRESTAMO HERRAMIENTAS
 const USUARIO_ADMIN_PR = "JhoinerMartillo"
 const CONTRASEÑA_ADMIN_PR = "LlaveInglesa1";
+let herramientas = []
+let esta_logueado = ingresoAlSistema()
 
-ingresoAlSistema()
+if(esta_logueado){
+    
+    let opcion = 0 
+    
+    do {
+        let opcion_ingresada = parseInt(prompt("Ingrese la opcion que desea realizar: \n1. Agregar una herramienta. \n2. Ver las herramientas disponibles \n3. Salir"));
+        opcion = opcion + opcion_ingresada
+        console.log(opcion);
+        
+        switch (opcion) {
+            case 1:
+                let nombre_herramienta = prompt("Ingrese el nombre de la herramienta");
+                herramientas.push(nombre_herramienta)
+                opcion = 0
+                break;
+            case 2:
+                console.log(herramientas);
+                opcion = 0
+                break;
+            case 3:
+                alert("Gracias por usar el sitema, hasta pronto")
+                break;
+        
+            default:
+                break;
+        }
+    } while (opcion != 3);
+}
 
 function ingresoAlSistema(){
     let intentos = 3;
@@ -18,6 +48,9 @@ function ingresoAlSistema(){
     } while (intentos != 0);
     if (intentos === 0) {
         alert("Sitema bloqueado, comuniquese con soporte")
+        return false
+    }else{
+        return true
     }
 
 }
