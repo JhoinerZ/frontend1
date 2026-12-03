@@ -1,6 +1,6 @@
 // PR = PRESTAMO HERRAMIENTAS
 const USUARIO_ADMIN_PR = "JhoinerMartillo"
-const CONTRASEÑA_ADMIN_PR = "LlaveInglesa1";
+const CONTRASENA_ADMIN_PR = "LlaveInglesa1";
 let herramientas = []
 let esta_logueado = ingresoAlSistema()
 
@@ -10,9 +10,13 @@ if(esta_logueado){
     
     do {
         let opcion_ingresada = parseInt(prompt("Ingrese la opcion que desea realizar: \n1. Agregar una herramienta. \n2. Ver las herramientas disponibles \n3. Salir"));
-        opcion = opcion + opcion_ingresada
-        console.log(opcion);
-        
+        if(opcion_ingresada != 1 && opcion_ingresada != 2 && opcion_ingresada != 3){
+        alert("Ingrese una opción valida")
+        }else{
+            opcion = opcion + opcion_ingresada
+            console.log(opcion);
+        }
+                
         switch (opcion) {
             case 1:
                 let nombre_herramienta = prompt("Ingrese el nombre de la herramienta");
@@ -20,7 +24,7 @@ if(esta_logueado){
                 opcion = 0
                 break;
             case 2:
-                console.log(herramientas);
+                alert(herramientas);
                 opcion = 0
                 break;
             case 3:
@@ -31,6 +35,7 @@ if(esta_logueado){
                 break;
         }
     } while (opcion != 3);
+
 }
 
 function ingresoAlSistema(){
@@ -38,7 +43,7 @@ function ingresoAlSistema(){
     do {
         let usuario_ingresado = prompt("Ingrese el usuario para el ingreso");
         let contraseña_ingresada = prompt("Ingrese la contraseña para el ingreso");
-        if (usuario_ingresado === USUARIO_ADMIN_PR && contraseña_ingresada === CONTRASEÑA_ADMIN_PR) {
+        if (usuario_ingresado === USUARIO_ADMIN_PR && contraseña_ingresada === CONTRASENA_ADMIN_PR) {
             alert("Bienvenido al sistema")
             break
         } else {
